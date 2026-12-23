@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D-Russia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --surface: #151923;
+      --surface-hover: #1d2230;
+      --border: #262c3d;
+      --text: #f3f5fa;
+      --text-muted: #9aa4b8;
+      --accent: #e63946;
+      --accent-hover: #f24c58;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1b1f2e 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 14, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: 0.4px;
+      display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px rgba(230, 57, 70, 0.8);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; border: 1px solid transparent;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-hover); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    .search-bar { display: flex; gap: 10px; max-width: 580px; margin: 0 auto 30px; }
+    .search-input, .text-input, .file-input {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; color: var(--text); font-family: inherit; font-size: 0.98rem; outline: none;
+    }
+    .search-input { flex: 1; }
+    .text-input, .file-input { width: 100%; background: var(--bg); }
+    .search-input:focus, .text-input:focus { border-color: var(--accent); }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
+    .video-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: #3a4259; }
+    .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #090b10; overflow: hidden; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-title {
+      font-size: 1.05rem; font-weight: 700; word-break: break-word;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: auto; }
+    .card-body .btn { width: 100%; }
+    .empty-state {
+      text-align: center; padding: 64px 24px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted);
+    }
+    .empty-state h2 { color: var(--text); margin-bottom: 8px; font-size: 1.25rem; }
+    .empty-state .btn { margin-top: 18px; }
+    .form-card {
+      max-width: 600px; margin: 12px auto 0; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+    }
+    .form-card h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .form-subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.96rem; }
+    .preview-box {
+      margin-top: 10px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); background: #090b10; display: none;
+    }
+    .preview-box img, .preview-box video { width: 100%; max-height: 240px; display: block; object-fit: cover; }
+    .progress-wrap { display: none; margin: 16px 0; }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s ease; }
+    .progress-label { font-size: 0.88rem; color: var(--text-muted); margin-top: 6px; text-align: center; }
+    .status-msg { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; display: none; }
+    .status-msg.error { display: block; background: rgba(230,57,70,0.14); border: 1px solid rgba(230,57,70,0.45); color: #ff9ea5; }
+    .status-msg.success { display: block; background: rgba(46,204,113,0.14); border: 1px solid rgba(46,204,113,0.45); color: #8af0b3; }
+    .watch-wrap { max-width: 960px; margin: 0 auto; }
+    .player-frame { width: 100%; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .player-frame video { width: 100%; max-height: 72vh; display: block; }
+    .watch-info { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .watch-title { font-size: 1.5rem; font-weight: 700; word-break: break-word; }
+    .watch-date { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+    .watch-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 12px 14px; }
+      .brand { font-size: 1.2rem; }
+      .form-card { padding: 20px; }
+      .search-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" id="navHome">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>D-Russia</span>
+      </div>
+      <button id="navActionBtn" type="button" class="btn btn-primary">อับโหลดคลิป</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- หน้าแรก -->
+    <section id="homeView">
+      <form id="searchForm" class="search-bar" role="search">
+        <input id="searchInput" class="search-input" type="search" placeholder="ค้นหาชื่อคลิป..." aria-label="ค้นหา" />
+        <button type="submit" class="btn btn-secondary">ค้นหา</button>
+      </form>
+      <div id="videoList" class="video-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- หน้าอับโหลด -->
+    <section id="uploadView" class="form-card hidden">
+      <h1>อับโหลดคลิป</h1>
+      <p class="form-subtitle">เมื่ออับโหลดสำเร็จ ทุกคนที่เข้าเว็บ D-Russia จะเห็นคลิปนี้ทันทีผ่าน API</p>
+      <form id="uploadForm">
+        <div class="field">
+          <label for="title">ใส่ชื่อ</label>
+          <input id="title" name="title" type="text" class="text-input" placeholder="พิมพ์ชื่อคลิป..." required />
+        </div>
+        <div class="field">
+          <label for="thumbnail">ใส่ไฟล์รูป</label>
+          <input id="thumbnail" name="thumbnail" type="file" accept="image/*" class="file-input" required />
+          <div id="thumbPreviewWrap" class="preview-box"><img id="thumbPreview" alt="ตัวอย่างรูปปก" /></div>
+        </div>
+        <div class="field">
+          <label for="video">ใส่ไฟล์คลิป</label>
+          <input id="video" name="video" type="file" accept="video/*" class="file-input" required />
+          <div id="videoPreviewWrap" class="preview-box"><video id="videoPreview" controls></video></div>
+        </div>
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div id="progressLabel" class="progress-label">กำลังอับโหลด 0%</div>
+        </div>
+        <button id="submitBtn" type="submit" class="btn btn-primary" style="width:100%;padding:13px;">อับโหลด</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- หน้าดูคลิป -->
+    <section id="watchView" class="watch-wrap hidden"></section>
+  </main>
+
+  <script>
+    const homeView = document.getElementById('homeView');
+    const uploadView = document.getElementById('uploadView');
+    const watchView = document.getElementById('watchView');
+    const navHome = document.getElementById('navHome');
+    const navActionBtn = document.getElementById('navActionBtn');
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const videoList = document.getElementById('videoList');
+
+    let currentView = 'home';
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatDate(iso, long = false) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleString('th-TH', {
+        year: 'numeric',
+        month: long ? 'long' : 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function showView(view, videoId = null) {
+      currentView = view;
+      homeView.classList.toggle('hidden', view !== 'home');
+      uploadView.classList.toggle('hidden', view !== 'upload');
+      watchView.classList.toggle('hidden', view !== 'watch');
+
+      if (view === 'home') {
+        document.title = 'D-Russia';
+        navActionBtn.textContent = 'อับโหลดคลิป';
+        navActionBtn.className = 'btn btn-primary';
+        history.replaceState(null, '', '/');
+        loadVideos(searchInput.value.trim());
+      } else if (view === 'upload') {
+        document.title = 'อับโหลดคลิป - D-Russia';
+        navActionBtn.textContent = 'กลับหน้าแรก';
+        navActionBtn.className = 'btn btn-secondary';
+        history.replaceState(null, '', '/?page=upload');
+      } else if (view === 'watch') {
+        navActionBtn.textContent = 'อับโหลดคลิป';
+        navActionBtn.className = 'btn btn-primary';
+        history.replaceState(null, '', `/?id=${encodeURIComponent(videoId)}`);
+        loadWatch(videoId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navHome.addEventListener('click', () => showView('home'));
+    navActionBtn.addEventListener('click', () => {
+      if (currentView === 'upload') showView('home');
+      else showView('upload');
+    });
+
+    async function loadVideos(query = '') {
+      videoList.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">กำลังโหลดรายการคลิป...</div>';
+      try {
+        const url = query ? `/api/videos?q=${encodeURIComponent(query)}` : '/api/videos';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+        const videos = await res.json();
+
+        if (!videos.length) {
+          videoList.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <h2>${query ? 'ไม่พบคลิปที่ค้นหา' : 'ยังไม่มีคลิปในระบบ'}</h2>
+              <p>${query ? 'ลองค้นหาด้วยคำอื่น หรือแสดงคลิปทั้งหมด' : 'เริ่มเป็นคนแรกที่อับโหลดคลิปบน D-Russia'}</p>
+              ${query
+                ? '<button class="btn btn-secondary" type="button" id="clearSearchBtn">แสดงคลิปทั้งหมด</button>'
+                : '<button class="btn btn-primary" type="button" id="firstUploadBtn">อับโหลดคลิป</button>'}
+            </div>`;
+          document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
+            searchInput.value = '';
+            loadVideos('');
+          });
+          document.getElementById('firstUploadBtn')?.addEventListener('click', () => showView('upload'));
+          return;
+        }
+
+        videoList.innerHTML = videos.map((v) => `
+          <article class="video-card">
+            <div class="thumb-wrap">
+              <img src="${escapeHtml(v.thumbnailUrl)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${escapeHtml(v.title)}</h2>
+              <div class="card-meta">${escapeHtml(formatDate(v.createdAt))}</div>
+              <button type="button" class="btn btn-primary watch-btn" data-id="${escapeHtml(v.id)}">ดูคลิป</button>
+            </div>
+          </article>`).join('');
+
+        document.querySelectorAll('.watch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => showView('watch', btn.dataset.id));
+        });
+      } catch (err) {
+        videoList.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h2>เกิดข้อผิดพลาดในการโหลดข้อมูล</h2><p>${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    async function loadWatch(id) {
+      watchView.innerHTML = '<div class="empty-state">กำลังโหลดคลิป...</div>';
+      try {
+        const res = await fetch(`/api/videos/${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error('ไม่พบคลิปนี้ในระบบ');
+        const v = await res.json();
+        document.title = `${v.title} - D-Russia`;
+        watchView.innerHTML = `
+          <div class="player-frame">
+            <video controls autoplay playsinline poster="${escapeHtml(v.thumbnailUrl)}" src="${escapeHtml(v.videoUrl)}"></video>
+          </div>
+          <div class="watch-info">
+            <div>
+              <h1 class="watch-title">${escapeHtml(v.title)}</h1>
+              <div class="watch-date">อับโหลดเมื่อ ${escapeHtml(formatDate(v.createdAt, true))}</div>
+            </div>
+            <div class="watch-actions">
+              <button id="copyBtn" type="button" class="btn btn-secondary">คัดลอกลิงก์</button>
+              <button id="backHomeBtn" type="button" class="btn btn-secondary">กลับหน้าแรก</button>
+            </div>
+          </div>`;
+        document.getElementById('backHomeBtn').addEventListener('click', () => showView('home'));
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            copyBtn.textContent = 'คัดลอกแล้ว!';
+            setTimeout(() => (copyBtn.textContent = 'คัดลอกลิงก์'), 1800);
+          } catch {
+            copyBtn.textContent = 'คัดลอกไม่สำเร็จ';
+          }
+        });
+      } catch (err) {
+        watchView.innerHTML = `<div class="empty-state"><h2>${escapeHtml(err.message)}</h2><button id="errBackBtn" type="button" class="btn btn-secondary">กลับหน้าแรก</button></div>`;
+        document.getElementById('errBackBtn').addEventListener('click', () => showView('home'));
+      }
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadVideos(searchInput.value.trim());
+    });
+    searchInput.addEventListener('input', () => {
+      if (searchInput.value.trim() === '') loadVideos('');
+    });
+
+    // อัปโหลด
+    const uploadForm = document.getElementById('uploadForm');
+    const thumbInput = document.getElementById('thumbnail');
+    const thumbPreviewWrap = document.getElementById('thumbPreviewWrap');
+    const thumbPreview = document.getElementById('thumbPreview');
+    const videoInput = document.getElementById('video');
+    const videoPreviewWrap = document.getElementById('videoPreviewWrap');
+    const videoPreview = document.getElementById('videoPreview');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let thumbUrl = null, videoUrl = null;
+    thumbInput.addEventListener('change', () => {
+      if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+      const file = thumbInput.files[0];
+      if (!file) return (thumbPreviewWrap.style.display = 'none');
+      thumbUrl = URL.createObjectURL(file);
+      thumbPreview.src = thumbUrl;
+      thumbPreviewWrap.style.display = 'block';
+    });
+    videoInput.addEventListener('change', () => {
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      const file = videoInput.files[0];
+      if (!file) return (videoPreviewWrap.style.display = 'none');
+      videoUrl = URL.createObjectURL(file);
+      videoPreview.src = videoUrl;
+      videoPreviewWrap.style.display = 'block';
+    });
+
+    uploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      statusMsg.className = 'status-msg';
+      statusMsg.innerHTML = '';
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/videos', true);
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังอับโหลด...';
+      progressWrap.style.display = 'block';
+      progressFill.style.width = '0%';
+      progressLabel.textContent = 'กำลังอับโหลด 0%';
+
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable) {
+          const pct = Math.round((ev.loaded / ev.total) * 100);
+          progressFill.style.width = `${pct}%`;
+          progressLabel.textContent = `กำลังอับโหลด ${pct}%`;
+        }
+      };
+      xhr.onload = () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'อับโหลด';
+        let data = {};
+        try { data = JSON.parse(xhr.responseText || '{}'); } catch {}
+        if (xhr.status >= 200 && xhr.status < 300) {
+          progressFill.style.width = '100%';
+          progressLabel.textContent = 'อับโหลดเสร็จสมบูรณ์!';
+          statusMsg.className = 'status-msg success';
+          statusMsg.innerHTML = `อับโหลดสำเร็จแล้ว! <a href="/?id=${encodeURIComponent(data.id)}" style="text-decoration:underline;font-weight:700;">ดูคลิปนี้เลย</a>`;
+          uploadForm.reset();
+          thumbPreviewWrap.style.display = 'none';
+          videoPreviewWrap.style.display = 'none';
+        } else {
+          progressWrap.style.display = 'none';
+          statusMsg.className = 'status-msg error';
+          statusMsg.textContent = data.error || 'อับโหลดไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+        }
+      };
+      xhr.onerror = () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'อับโหลด';
+        progressWrap.style.display = 'none';
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาลองใหม่';
+      };
+      xhr.send(new FormData(uploadForm));
+    });
+
+    // เริ่มต้นตาม URL
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('id')) showView('watch', params.get('id'));
+    else if (params.get('page') === 'upload') showView('upload');
+    else showView('home');
+  </script>
+</body>
+</html>
