@@ -1,6 +1,0 @@
-node_modules/
-uploads/*
-!uploads/.gitkeep
-data/videos.json
-.env
-.DS_Store
